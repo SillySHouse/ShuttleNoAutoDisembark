@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Just Stay in the Passenger Shuttle 给我呆在穿梭机里</name>
+  <author>侯傻傻</author>
+  <packageId>sillyshouse.shuttleNoAutoDisembark</packageId>
+  <supportedVersions>
+    <li>1.4</li>
+    <li>1.5</li>
+    <li>1.6</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld.Odyssey</li>
+  </loadAfter>
+  <description>
+No Auto Disembark (Passenger Shuttles).
+
+After landing, colonists stay inside passenger shuttles until you unload them manually. Requires Harmony (load after it).
+
+Adds 3 optional shuttle gizmo buttons (configurable in Mod Settings):
+- Auto unload toggle: enable/disable landing auto unload. Vanilla auto unload only drops colonists.
+- Unload all passengers: pawns only
+- Unload all cargo: cargo only
+
+Optional behavior:
+- Keep carried items on disembark: prevent pawns from auto-dropping carried items right after disembarking.
+
+着陆后小人不会自动离开载客穿梭机，需要手动卸人。依赖 Harmony，在 Harmony 之后加载。
+
+新增 3 个可选按钮（可在 Mod 设置中开关显示）：
+- 自动卸载开关：开启/关闭“着陆自动卸载”。原版自动卸货只会卸殖民者。
+- 卸载所有乘客：只卸人
+- 卸载所有货物：只卸货
+
+可选行为：
+- 下机时保留小人手持物：防止小人下机后自动把手持物找地方放下。
+  </description>
+</ModMetaData>

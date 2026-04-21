@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ShuttleNoAutoDisembark.ModName>Just Stay in the Passenger Shuttle</ShuttleNoAutoDisembark.ModName>
+  <ShuttleNoAutoDisembark.Setting.Enabled>Enable landing unload control (off = vanilla)</ShuttleNoAutoDisembark.Setting.Enabled>
+  <ShuttleNoAutoDisembark.Setting.ShowAutoUnloadToggle>Show button: auto unload toggle</ShuttleNoAutoDisembark.Setting.ShowAutoUnloadToggle>
+  <ShuttleNoAutoDisembark.Setting.ShowUnloadAllPassengers>Show button: unload all passengers</ShuttleNoAutoDisembark.Setting.ShowUnloadAllPassengers>
+  <ShuttleNoAutoDisembark.Setting.ShowUnloadAllCargo>Show button: unload all cargo</ShuttleNoAutoDisembark.Setting.ShowUnloadAllCargo>
+  <ShuttleNoAutoDisembark.Setting.KeepCarriedItemsOnDisembark>Keep carried items when pawns disembark (do not auto-drop)</ShuttleNoAutoDisembark.Setting.KeepCarriedItemsOnDisembark>
+  <ShuttleNoAutoDisembark.Setting.DebugLandingInterceptLogs>Debug: landing unload intercept logs</ShuttleNoAutoDisembark.Setting.DebugLandingInterceptLogs>
+  <ShuttleNoAutoDisembark.Setting.DebugTraceDisembarkBehavior>Debug: trace pawn behavior after disembark</ShuttleNoAutoDisembark.Setting.DebugTraceDisembarkBehavior>
+  <ShuttleNoAutoDisembark.Setting.DebugTraceTransporterTransfers>Debug: trace when items become shuttle cargo</ShuttleNoAutoDisembark.Setting.DebugTraceTransporterTransfers>
+  <ShuttleNoAutoDisembark.Setting.DebugDisembarkCarryLogs>Debug: disembark/carry drop logs</ShuttleNoAutoDisembark.Setting.DebugDisembarkCarryLogs>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Enable>Enable auto unload</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Enable>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Disable>Disable auto unload</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Disable>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Desc>Auto unload passengers and cargo.</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Desc>
+  <ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers>Unload all passengers</ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers>
+  <ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers.Desc>Pawns only.</ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers.Desc>
+  <ShuttleNoAutoDisembark.Gizmo.UnloadAllCargo>Unload all cargo</ShuttleNoAutoDisembark.Gizmo.UnloadAllCargo>
+  <ShuttleNoAutoDisembark.Gizmo.UnloadAllCargo.Desc>Cargo only (no pawns).</ShuttleNoAutoDisembark.Gizmo.UnloadAllCargo.Desc>
+  <ShuttleNoAutoDisembark.Msg.CannotCreateUnloadJob>Could not create unload job.</ShuttleNoAutoDisembark.Msg.CannotCreateUnloadJob>
+  <ShuttleNoAutoDisembark.Msg.ManualUnloadFailed>Manual unload failed; see log.</ShuttleNoAutoDisembark.Msg.ManualUnloadFailed>
+</LanguageData>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ShuttleNoAutoDisembark.ModName>给我呆在穿梭机里 (Passenger Shuttle)</ShuttleNoAutoDisembark.ModName>
+  <ShuttleNoAutoDisembark.Setting.Enabled>启用着陆卸货控制（关闭则与原版一致）</ShuttleNoAutoDisembark.Setting.Enabled>
+  <ShuttleNoAutoDisembark.Setting.ShowAutoUnloadToggle>显示按钮：开启/关闭自动卸载</ShuttleNoAutoDisembark.Setting.ShowAutoUnloadToggle>
+  <ShuttleNoAutoDisembark.Setting.ShowUnloadAllPassengers>显示按钮：卸载所有乘客</ShuttleNoAutoDisembark.Setting.ShowUnloadAllPassengers>
+  <ShuttleNoAutoDisembark.Setting.ShowUnloadAllCargo>显示按钮：卸载所有货物</ShuttleNoAutoDisembark.Setting.ShowUnloadAllCargo>
+  <ShuttleNoAutoDisembark.Setting.KeepCarriedItemsOnDisembark>下机时保留小人手持物（不自动放下）</ShuttleNoAutoDisembark.Setting.KeepCarriedItemsOnDisembark>
+  <ShuttleNoAutoDisembark.Setting.DebugLandingInterceptLogs>调试：输出着陆卸货拦截日志</ShuttleNoAutoDisembark.Setting.DebugLandingInterceptLogs>
+  <ShuttleNoAutoDisembark.Setting.DebugTraceDisembarkBehavior>调试：追踪小人下机后的行为</ShuttleNoAutoDisembark.Setting.DebugTraceDisembarkBehavior>
+  <ShuttleNoAutoDisembark.Setting.DebugTraceTransporterTransfers>调试：追踪物品变成穿梭机货物的调用链</ShuttleNoAutoDisembark.Setting.DebugTraceTransporterTransfers>
+  <ShuttleNoAutoDisembark.Setting.DebugDisembarkCarryLogs>调试：输出下机/丢物相关日志</ShuttleNoAutoDisembark.Setting.DebugDisembarkCarryLogs>
+  <ShuttleNoAutoDisembark.Setting.DebugArrivalReattachPerf>调试：统计落地回挂耗时/数量</ShuttleNoAutoDisembark.Setting.DebugArrivalReattachPerf>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Enable>开启自动卸载</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Enable>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Disable>禁止自动卸载</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Disable>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Desc>自动卸载乘客和货物。</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Desc>
+  <ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers>卸载所有乘客</ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers>
+  <ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers.Desc>只卸载乘客（人物）。</ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers.Desc>
+  <ShuttleNoAutoDisembark.Gizmo.UnloadAllCargo>卸载所有货物</ShuttleNoAutoDisembark.Gizmo.UnloadAllCargo>
+  <ShuttleNoAutoDisembark.Gizmo.UnloadAllCargo.Desc>只卸载货物（不卸载人物）。</ShuttleNoAutoDisembark.Gizmo.UnloadAllCargo.Desc>
+  <ShuttleNoAutoDisembark.Msg.CannotCreateUnloadJob>无法创建卸货任务。</ShuttleNoAutoDisembark.Msg.CannotCreateUnloadJob>
+  <ShuttleNoAutoDisembark.Msg.ManualUnloadFailed>手动卸货失败，请查看日志。</ShuttleNoAutoDisembark.Msg.ManualUnloadFailed>
+</LanguageData>

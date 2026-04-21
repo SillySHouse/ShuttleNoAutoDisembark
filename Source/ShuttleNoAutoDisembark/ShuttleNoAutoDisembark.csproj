@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>ShuttleNoAutoDisembark</AssemblyName>
+    <RootNamespace>ShuttleNoAutoDisembark</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- 输出到 Mod 的 Assemblies 目录 -->
+    <OutputPath>..\..\Assemblies\</OutputPath>
+    <AppendConfigurationToOutputPath>false</AppendConfigurationToOutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Cursor/VSCode 下也能直接编译：未设置环境变量时使用你的 Steam 安装路径 -->
+    <RIMWORLD_DIR Condition="'$(RIMWORLD_DIR)'==''">F:\SteamLibrary\steamapps\common\RimWorld</RIMWORLD_DIR>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- 本地 Harmony（从你已安装的 Mod 拷贝进来） -->
+    <HARMONY_DLL>$(MSBuildProjectDirectory)\Libs\0Harmony.dll</HARMONY_DLL>
+  </PropertyGroup>
+
+  <!--
+    说明：
+    - 这里不直接写死 RimWorld 安装路径（每个人不一样）。
+    - 你需要在 VS 里手动添加引用：Assembly-CSharp.dll、UnityEngine.dll、UnityEngine.CoreModule.dll、0Harmony.dll、Verse.dll（以及 RimWorldWin64_Data/Managed 下的相关 DLL）。
+    - 或者把下面这些 <Reference> 的 HintPath 改成你本机的路径。
+  -->
+  <ItemGroup>
+    <Reference Include="0Harmony">
+      <HintPath>$(HARMONY_DLL)</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RIMWORLD_DIR)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(RIMWORLD_DIR)\RimWorldWin64_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(RIMWORLD_DIR)\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

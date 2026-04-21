@@ -1,0 +1,22 @@
+# Build artifacts
+**/bin/
+**/obj/
+.vs/
+
+# Rider / VS / OS
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+*.log
+Thumbs.db
+Desktop.ini
+
+# Optional: keep local copies out
+**/*.bak
+**/*.tmp
+
+# Local workshop snapshot folder (not source)
+3708816802/
+
