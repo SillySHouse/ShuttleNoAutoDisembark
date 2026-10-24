@@ -6,10 +6,6 @@
   <ShuttleNoAutoDisembark.Setting.ShowUnloadAllPassengers>Show button: unload all passengers</ShuttleNoAutoDisembark.Setting.ShowUnloadAllPassengers>
   <ShuttleNoAutoDisembark.Setting.ShowUnloadAllCargo>Show button: unload all cargo</ShuttleNoAutoDisembark.Setting.ShowUnloadAllCargo>
   <ShuttleNoAutoDisembark.Setting.KeepCarriedItemsOnDisembark>Keep carried items when pawns disembark (do not auto-drop)</ShuttleNoAutoDisembark.Setting.KeepCarriedItemsOnDisembark>
-  <ShuttleNoAutoDisembark.Setting.DebugLandingInterceptLogs>Debug: landing unload intercept logs</ShuttleNoAutoDisembark.Setting.DebugLandingInterceptLogs>
-  <ShuttleNoAutoDisembark.Setting.DebugTraceDisembarkBehavior>Debug: trace pawn behavior after disembark</ShuttleNoAutoDisembark.Setting.DebugTraceDisembarkBehavior>
-  <ShuttleNoAutoDisembark.Setting.DebugTraceTransporterTransfers>Debug: trace when items become shuttle cargo</ShuttleNoAutoDisembark.Setting.DebugTraceTransporterTransfers>
-  <ShuttleNoAutoDisembark.Setting.DebugDisembarkCarryLogs>Debug: disembark/carry drop logs</ShuttleNoAutoDisembark.Setting.DebugDisembarkCarryLogs>
   <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Enable>Enable auto unload</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Enable>
   <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Disable>Disable auto unload</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Disable>
   <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Desc>Auto unload passengers and cargo.</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Desc>

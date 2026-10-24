@@ -37,4 +37,12 @@ internal static class ManualUnloadBypass
         Pending.Remove(job);
         Kind.Remove(job);
     }
+
+    /// <summary>读取存档时调用。不丢掉对 ShipJob_Unload 的强引用，飞船、地图和 Pawn 就不会被 GC 回收。</summary>
+    public static void ClearAll()
+    {
+        Pending.Clear();
+        Kind.Clear();
+    }
+
 }

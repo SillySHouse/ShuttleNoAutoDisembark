@@ -12,6 +12,15 @@ namespace ShuttleNoAutoDisembark;
 /// </summary>
 internal static class PassengerShuttleUnloadPatch
 {
+    // 自动卸载（允许 Drop）在落地后的前 1 秒延迟触发
+    private const int AutoUnloadDelayTicks = 60; // 1s ~= 60 tick
+    private static readonly Dictionary<int, int> AutoUnloadDelayUntilTickByShipId = new Dictionary<int, int>();
+    private static readonly object DelayLockObj = new object();
+
+    // 避免每次 Drop/ TickInterval 都做昂贵的船体匹配：按 shipThingId 缓存一次。
+    private static readonly Dictionary<int, bool> IsTargetPassengerShuttleByShipThingId = new Dictionary<int, bool>();
+    private static readonly object TargetCacheLockObj = new object();
+
     private static readonly FieldInfo UnloadDropModeField = AccessTools.Field(typeof(ShipJob_Unload), "dropMode");
     private static readonly FieldInfo ShipJobTransportShipField = AccessTools.Field(typeof(ShipJob), "transportShip");
 
@@ -32,6 +41,10 @@ internal static class PassengerShuttleUnloadPatch
         }
 
         harmony.Patch(drop, prefix: new HarmonyMethod(typeof(PassengerShuttleUnloadPatch), nameof(Drop_Prefix)));
+
+        var tryStart = AccessTools.Method(unloadType, nameof(ShipJob_Unload.TryStart), System.Type.EmptyTypes);
+        if (tryStart != null)
+            harmony.Patch(tryStart, postfix: new HarmonyMethod(typeof(PassengerShuttleUnloadPatch), nameof(TryStart_Postfix)));
 
         var getPri = AccessTools.Method(typeof(ShipJob_Unload), "GetDropPriority", new[] { typeof(Thing) });
         if (getPri == null)
@@ -77,6 +90,25 @@ internal static class PassengerShuttleUnloadPatch
         __result = -1e9f;
     }
 
+    private static bool ShouldDelayAutoUnload(int shipThingId)
+    {
+        var tm = Find.TickManager;
+        if (tm == null)
+            return false;
+
+        var now = tm.TicksGame;
+        lock (DelayLockObj)
+        {
+            if (!AutoUnloadDelayUntilTickByShipId.TryGetValue(shipThingId, out var until))
+                return false;
+
+            if (now < until)
+                return true;
+
+            return false;
+        }
+    }
+
     public static bool Drop_Prefix(ShipJob_Unload __instance)
     {
         if (__instance == null)
@@ -101,6 +133,7 @@ internal static class PassengerShuttleUnloadPatch
                     UnloadDropModeField.SetValue(__instance, TransportShipDropMode.None);
                     return false;
                 }
+
             }
         }
 
@@ -124,7 +157,17 @@ internal static class PassengerShuttleUnloadPatch
         if (shipThing.Faction != Faction.OfPlayer)
             return true;
 
-        if (!ShuttleUnloadTarget.Matches(transportShip, out var vanillaPassenger))
+        var shipThingId = shipThing.thingIDNumber;
+        bool isTarget;
+        lock (TargetCacheLockObj)
+        {
+            if (!IsTargetPassengerShuttleByShipThingId.TryGetValue(shipThingId, out isTarget))
+            {
+                isTarget = ShuttleUnloadTarget.Matches(transportShip, out _);
+                IsTargetPassengerShuttleByShipThingId[shipThingId] = isTarget;
+            }
+        }
+        if (!isTarget)
             return true;
 
         var dm = UnloadDropModeField?.GetValue(__instance);
@@ -133,18 +176,75 @@ internal static class PassengerShuttleUnloadPatch
 
         var code = (int)dm;
 
-        // 关闭「拦截」：不拦截 Drop，让原版卸货任务按阶段继续。
-        if (!ShuttleNoAutoDisembarkMod.Settings.interceptLandingUnload)
-        {
-            return true;
-        }
-
-        var shouldBlock = ShuttleUnloadTarget.ShouldBlockDropMode(code, vanillaPassenger);
+        var shouldBlock = ShuttleUnloadTarget.ShouldBlockDropMode(code, false);
         if (!shouldBlock)
-        {
             return true;
-        }
 
+        // interceptLandingUnload=false：自动卸载允许，但要求落地后延迟再触发 Drop
+        if (!ShuttleNoAutoDisembarkMod.Settings.interceptLandingUnload)
+            return !ShouldDelayAutoUnload(shipThing.thingIDNumber);
+
+        // interceptLandingUnload=true：自动卸载关闭，继续沿用原逻辑直接拦截
         return false;
     }
+
+    // 每次新的 ShipJob_Unload 开始时，重新写入一次延迟窗口；
+    // 否则“字典里 until 已经过期”会导致后续落地瞬间卸载。
+    private static void TryStart_Postfix(ShipJob_Unload __instance, bool __result)
+    {
+        if (__instance == null || !__result)
+            return;
+
+        if (!ShuttleNoAutoDisembarkMod.Settings.enabled)
+            return;
+
+        // 自动卸载关闭（interceptLandingUnload=true）：不延迟
+        if (ShuttleNoAutoDisembarkMod.Settings.interceptLandingUnload)
+            return;
+
+        if (ManualUnloadBypass.IsManualJob(__instance))
+            return;
+
+        var transportShip = ShipJobTransportShipField?.GetValue(__instance) as TransportShip;
+        if (transportShip == null)
+            return;
+
+        var shipThing = transportShip.shipThing;
+        if (shipThing == null)
+            return;
+
+        if (shipThing.Faction != Faction.OfPlayer)
+            return;
+
+        if (!ShuttleUnloadTarget.Matches(transportShip, out var vanillaPassenger))
+            return;
+
+        var dm = UnloadDropModeField?.GetValue(__instance);
+        if (dm == null)
+            return;
+
+        var code = (int)dm;
+        var shouldBlock = ShuttleUnloadTarget.ShouldBlockDropMode(code, vanillaPassenger);
+        if (!shouldBlock)
+            return;
+
+        var tm = Find.TickManager;
+        if (tm == null)
+            return;
+
+        var shipThingId = shipThing.thingIDNumber;
+        lock (DelayLockObj)
+            AutoUnloadDelayUntilTickByShipId[shipThingId] = tm.TicksGame + AutoUnloadDelayTicks;
+    }
+
+
+    /// <summary>读取存档时调用。shipThingId 每个存档都会重新分配，缓存不能跨存档保留。</summary>
+    public static void ClearAll()
+    {
+        lock (DelayLockObj)
+            AutoUnloadDelayUntilTickByShipId.Clear();
+        lock (TargetCacheLockObj)
+            IsTargetPassengerShuttleByShipThingId.Clear();
+    }
+
 }

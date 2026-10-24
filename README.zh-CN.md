@@ -1,44 +1,85 @@
-## 这个 Mod 做什么
+# 给我呆在穿梭机里 / Just Stay in the Passenger Shuttle
 
-- **给我呆在穿梭机里**：客运穿梭机降落后，小人不自动下船（英文名：Just Stay in the Passenger Shuttle；packageId：`houshasha.juststayinthepassengershuttle`）
-- **可在 Mod 选项里开关**
-- **不影响手动卸载/释放**：你仍然可以点穿梭机的卸载/释放按钮让小人下船
+客运穿梭机降落后，小人不会自己下船。什么时候下船由你决定。
 
-已针对你说的 **RimWorld 1.6 + Odyssey（奥德赛）穿梭机** 做了更宽松的识别（不要求一定有 `CompShuttle`）。
+适用 RimWorld **1.4 / 1.5 / 1.6**，依赖 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)（在 Harmony 之后加载）。
 
-## 新增按钮（可在 Mod 设置里控制显示）
+## 要解决的问题
 
-- **自动卸载开关**：开启/关闭“着陆自动卸载”（Install 图标；右上角打勾=开启，打叉=关闭）。原版着陆自动卸货**只会卸殖民者**，不会自动卸访客、囚犯或货物。
-- **卸载所有乘客**：只卸人（Pawns only）
-- **卸载所有货物**：只卸货（Cargo only）
+原版的着陆自动卸载在穿梭机一落地就触发，而且**只卸殖民者**——访客、囚犯和货物都还留在船上。
+没有办法先让它降落、再由你决定谁下来。
 
-## 文件位置
+## 功能
 
-把整个文件夹 `ShuttleNoAutoDisembark` 放进你的 RimWorld `Mods/` 下即可（例如：`...\RimWorld\Mods\ShuttleNoAutoDisembark\`）。
+### 降落后留在船上
 
-## 编译（Windows + Visual Studio）
+乘客会一直留在穿梭机里，直到你主动卸载。**不影响手动卸载**：穿梭机自带的卸载／释放按钮行为完全不变。
 
-1. 用 VS 打开 `Source/ShuttleNoAutoDisembark/ShuttleNoAutoDisembark.csproj`
-2. 给工程添加 RimWorld 的引用（在 RimWorld 安装目录的 `RimWorldWin64_Data/Managed/`）：
-   - `Assembly-CSharp.dll`
-   - `0Harmony.dll`
-   - `UnityEngine.dll`
-   - `UnityEngine.CoreModule.dll`
-   - `Verse.dll`（有些版本在同目录）
-3. 生成后会输出到 `ShuttleNoAutoDisembark/Assemblies/ShuttleNoAutoDisembark.dll`
-4. 进游戏 → Mods → 启用本 Mod → 在 Mod 选项里打开/关闭开关
+### 三个可选按钮
 
-## 兼容性说明
+每个都可以在 Mod 设置里单独控制是否显示：
 
-这个实现通过 Harmony 对 `RimWorld.TransportShip` 的“到达”和“卸载”流程做拦截：
+| 按钮 | 作用 |
+|---|---|
+| **自动卸载开关** | 开启／关闭着陆自动卸载（Install 图标，右上角打勾＝开启，打叉＝关闭）。与原版不同，开启时会卸**全部**乘客和货物，不只是殖民者。 |
+| **卸载所有乘客** | 只卸人，货物留在船上。 |
+| **卸载所有货物** | 只卸货，人留在船上。 |
 
-- 在“到达/着陆”相关方法执行期间打一个临时标记
-- 只在该标记存在时阻止卸载（因此玩家手动卸载不会被阻止）
+### 下机时保留携带物品
 
-不同版本/扩展可能会重命名方法，所以代码用了一组候选方法名并做了容错；如果你的版本结构差异很大，游戏日志里会看到类似：
+可选。防止小人一下船就把手上拿着的东西扔在地上。运送指定物品、不希望它被丢在降落点时有用。
 
-- `[ShuttleNoAutoDisembark] Type RimWorld.TransportShip not found; ...`
-- `[ShuttleNoAutoDisembark] No arrival methods found ...`
+## 设置
 
-这通常意味着 Odyssey 的穿梭机不走 `TransportShip` 这条链路，需要改成对 Odyssey 自己的“到达/卸载”方法打补丁（告诉我你日志里出现的实际类型/方法名即可，我可以把补丁点换过去）。
+全部开关都在 **选项 → Mod 设置** 里。有一个总开关，关掉就退回原版行为，其他选项不会丢失。
 
+## 安装
+
+**Steam 创意工坊**：订阅后确认加载顺序在 Harmony **之后**。
+
+**手动**：把 `ShuttleNoAutoDisembark` 整个文件夹放进 RimWorld 的 `Mods/` 下，最终形如
+`...\RimWorld\Mods\ShuttleNoAutoDisembark\`。
+
+## 兼容性
+
+支持 1.6 的 **Odyssey（奥德赛）** 穿梭机——判定穿梭机时不要求一定有 `CompShuttle`。
+
+本 Mod 通过 Harmony 拦截穿梭机的“到达”和“卸载”流程：在到达／着陆相关方法执行期间打一个临时标记，
+只在该标记存在时阻止卸载，因此玩家手动卸载不会被拦。
+
+不同版本和扩展可能重命名方法，所以补丁点是运行时从一组候选名里解析的。如果没匹配上，Mod 会把找不到的
+东西写进日志并继续运行，而不是直接让存档崩掉：
+
+```
+[ShuttleNoAutoDisembark] Type RimWorld.TransportShip not found; ...
+[ShuttleNoAutoDisembark] No arrival methods found ...
+```
+
+看到这两行里的任何一行，请带上你的 RimWorld 版本和日志开 issue。
+
+## 从源码编译
+
+用 Visual Studio 打开 `Source/ShuttleNoAutoDisembark/ShuttleNoAutoDisembark.csproj`，
+从 RimWorld 安装目录的 `RimWorldWin64_Data/Managed/` 添加引用：
+
+```
+Assembly-CSharp.dll
+0Harmony.dll
+UnityEngine.dll
+UnityEngine.CoreModule.dll
+```
+
+生成结果输出到 `Assemblies/ShuttleNoAutoDisembark.dll`。
+
+`tools/` 里是用来定位补丁点的反射和 IL dump 脚本，移植到新版本 RimWorld 时会用得上。
+
+## 更新记录
+
+- **V1.1** —— 新增“下机时保留携带物品”选项
+- **V1.0** —— 新增三个可选卸载按钮
+
+---
+
+- 作者：侯傻傻
+- packageId：`sillyshouse.shuttleNoAutoDisembark`
+- [English README](README.md)

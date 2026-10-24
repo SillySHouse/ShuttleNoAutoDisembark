@@ -13,8 +13,6 @@ namespace ShuttleNoAutoDisembark;
 /// </summary>
 internal static class ArrivalPersonalCargoReattachPatch
 {
-    private static readonly List<MethodInfo> PatchedMethods = new List<MethodInfo>();
-
     public static void Apply(Harmony harmony)
     {
         var t = AccessTools.TypeByName("RimWorld.Planet.TransportersArrivalActionUtility");
@@ -39,14 +37,11 @@ internal static class ArrivalPersonalCargoReattachPatch
             if (m.Name != "DropShuttle") continue;
 
             harmony.Patch(m, postfix: new HarmonyMethod(typeof(ArrivalPersonalCargoReattachPatch), nameof(DropShuttle_Postfix)));
-            PatchedMethods.Add(m);
             patchedAny = true;
         }
 
         if (!patchedAny)
             Log.Warning("[ShuttleNoAutoDisembark] TransportersArrivalActionUtility.DropShuttle not found (no overloads); cannot reattach personal cargo on arrival.");
-        else
-            Log.Message($"[ShuttleNoAutoDisembark] Arrival reattach patch installed. DropShuttle overloads patched={PatchedMethods.Count}");
     }
 
     private static void DropShuttle_Postfix(object transporter, Map map)
@@ -58,11 +53,6 @@ internal static class ArrivalPersonalCargoReattachPatch
 
         try
         {
-            var perfOn = ShuttleNoAutoDisembarkMod.Settings.debugArrivalReattachPerf;
-            var startMs = perfOn ? DateTime.UtcNow.Ticks / TimeSpan.TicksPerMillisecond : 0;
-            var moved = 0;
-            var scanned = 0;
-
             // transporter 是 RimWorld.ActiveTransporterInfo（用 object 避免强依赖签名）
             var infoType = transporter?.GetType();
             if (infoType == null)
@@ -92,6 +82,10 @@ internal static class ArrivalPersonalCargoReattachPatch
                     pawns[p.thingIDNumber] = p;
             }
 
+            // 跨地图 DropShuttle 往往不经 ShipJob_Unload：给舱内乘客打标记，减轻 JobGiver_UnloadYourInventory 卸刚回挂的货。
+            foreach (var p in pawns.Values)
+                DisembarkRecentTracker.Mark(p, DisembarkMarkPatch.ProtectTicks);
+
             // 遍历非 pawn 物品：若属于某 pawn，则转回 pawn.inventory
             for (var i = inner.Count - 1; i >= 0; i--)
             {
@@ -99,9 +93,8 @@ internal static class ArrivalPersonalCargoReattachPatch
                 if (thing == null || thing is Pawn)
                     continue;
 
-                scanned++;
-                if (!PersonalCargoBinder.TryGetBoundPawnId(thing.thingIDNumber, out var pawnId) &&
-                    !PersonalCargoBinder.TryGetBoundPawnIdBySignature(thing, out pawnId))
+                if (!ManualPickupBinder.TryGetBoundPawnId(thing.thingIDNumber, out var pawnId) &&
+                    !ManualPickupBinder.TryGetBoundPawnIdBySignature(thing, out pawnId))
                     continue;
 
                 if (!pawns.TryGetValue(pawnId, out var pawn))
@@ -111,15 +104,7 @@ internal static class ArrivalPersonalCargoReattachPatch
                 if (inv == null)
                     continue;
 
-                // 从运输舱容器转移到 pawn 背包；失败则保持原状
-                if (inner.TryTransferToContainer(thing, inv, canMergeWithExistingStacks: true))
-                    moved++;
-            }
-
-            if (perfOn)
-            {
-                var endMs = DateTime.UtcNow.Ticks / TimeSpan.TicksPerMillisecond;
-                Log.Message($"[ShuttleNoAutoDisembark][PERF] arrival-reattach ms={(endMs - startMs)} scanned={scanned} moved={moved} innerCount={inner.Count}");
+                inner.TryTransferToContainer(thing, inv, canMergeWithExistingStacks: true);
             }
         }
         catch (Exception e)

@@ -68,5 +68,13 @@ internal static class DisembarkRecentTracker
                 RecentUntil.Remove(toRemove[i]);
         }
     }
+
+    /// <summary>读取存档时调用。thingIDNumber 每个存档都会重新分配，跨存档保留会误伤别的 Pawn。</summary>
+    public static void ClearAll()
+    {
+        lock (LockObj)
+            RecentUntil.Clear();
+    }
+
 }
 

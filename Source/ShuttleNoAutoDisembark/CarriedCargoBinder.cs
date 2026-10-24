@@ -30,12 +30,6 @@ internal static class CarriedCargoBinder
             _carriedThingIdByPawnId[pawn.thingIDNumber] = carried.thingIDNumber;
             _pawnIdByThingId[carried.thingIDNumber] = pawn.thingIDNumber;
         }
-
-        if (ShuttleNoAutoDisembarkMod.Settings.debugTraceDisembarkBehavior)
-        {
-            var tm = Find.TickManager;
-            Log.Message($"[ShuttleNoAutoDisembark][BIND] record pawn={pawn} pawnId={pawn.thingIDNumber} tick={(tm == null ? -1 : tm.TicksGame)} carried={carried} thingId={carried.thingIDNumber}");
-        }
     }
 
     public static void NotifyUnloadedThing(Thing thing)
@@ -50,12 +44,6 @@ internal static class CarriedCargoBinder
                 return;
             _pendingThingByPawnId[pawnId] = thing;
         }
-
-        if (ShuttleNoAutoDisembarkMod.Settings.debugTraceDisembarkBehavior)
-        {
-            var tm = Find.TickManager;
-            Log.Message($"[ShuttleNoAutoDisembark][BIND] pending thing={thing} thingId={thing.thingIDNumber} -> pawnId={pawnId} tick={(tm == null ? -1 : tm.TicksGame)}");
-        }
     }
 
     public static void NotifyUnloadedPawn(Pawn pawn)
@@ -69,12 +57,6 @@ internal static class CarriedCargoBinder
             if (!_pendingThingByPawnId.TryGetValue(pawn.thingIDNumber, out pending))
                 return;
             _pendingThingByPawnId.Remove(pawn.thingIDNumber);
-        }
-
-        if (ShuttleNoAutoDisembarkMod.Settings.debugTraceDisembarkBehavior)
-        {
-            var tm = Find.TickManager;
-            Log.Message($"[ShuttleNoAutoDisembark][BIND] giveback pawn={pawn} pawnId={pawn.thingIDNumber} tick={(tm == null ? -1 : tm.TicksGame)} thing={pending}");
         }
 
         TryGiveBack(pawn, pending);
@@ -109,5 +91,17 @@ internal static class CarriedCargoBinder
             Log.Warning($"[ShuttleNoAutoDisembark] Give back carried cargo failed: {e}");
         }
     }
+
+    /// <summary>读取存档时调用。pawnId / thingId 每个存档都会重新分配，不能跨存档保留。</summary>
+    public static void ClearAll()
+    {
+        lock (LockObj)
+        {
+            _carriedThingIdByPawnId.Clear();
+            _pendingThingByPawnId.Clear();
+            _pawnIdByThingId.Clear();
+        }
+    }
+
 }
 

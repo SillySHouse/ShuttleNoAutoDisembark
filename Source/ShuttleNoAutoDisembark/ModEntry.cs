@@ -51,26 +51,6 @@ public sealed class ShuttleNoAutoDisembarkMod : Mod
             "ShuttleNoAutoDisembark.Setting.KeepCarriedItemsOnDisembark".Translate(),
             ref Settings.keepCarriedItemsOnDisembark);
 
-        listing.CheckboxLabeled(
-            "ShuttleNoAutoDisembark.Setting.DebugLandingInterceptLogs".Translate(),
-            ref Settings.debugLandingInterceptLogs);
-
-        listing.CheckboxLabeled(
-            "ShuttleNoAutoDisembark.Setting.DebugTraceDisembarkBehavior".Translate(),
-            ref Settings.debugTraceDisembarkBehavior);
-
-        listing.CheckboxLabeled(
-            "ShuttleNoAutoDisembark.Setting.DebugTraceTransporterTransfers".Translate(),
-            ref Settings.debugTraceTransporterTransfers);
-
-        listing.CheckboxLabeled(
-            "ShuttleNoAutoDisembark.Setting.DebugDisembarkCarryLogs".Translate(),
-            ref Settings.debugDisembarkCarryLogs);
-
-        listing.CheckboxLabeled(
-            "ShuttleNoAutoDisembark.Setting.DebugArrivalReattachPerf".Translate(),
-            ref Settings.debugArrivalReattachPerf);
-
         listing.End();
 
         Settings.Write();

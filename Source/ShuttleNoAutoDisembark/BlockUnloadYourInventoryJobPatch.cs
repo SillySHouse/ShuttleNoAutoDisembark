@@ -35,12 +35,6 @@ internal static class BlockUnloadYourInventoryJobPatch
         if (!DisembarkRecentTracker.IsRecent(pawn))
             return true;
 
-        if (ShuttleNoAutoDisembarkMod.Settings.debugDisembarkCarryLogs)
-        {
-            var tm = Find.TickManager;
-            Log.Message($"[ShuttleNoAutoDisembark][DBG] Block UnloadYourInventory pawn={pawn} id={pawn.thingIDNumber} tick={(tm == null ? -1 : tm.TicksGame)} carried={(pawn.carryTracker?.CarriedThing == null ? "null" : pawn.carryTracker.CarriedThing.ToString())}");
-        }
-
         __result = null;
         return false;
     }

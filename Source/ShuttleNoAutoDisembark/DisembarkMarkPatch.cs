@@ -10,8 +10,9 @@ namespace ShuttleNoAutoDisembark;
 /// </summary>
 internal static class DisembarkMarkPatch
 {
-    // 60000 tick ≈ 1 天，足够覆盖“下机后过一会儿才开始卸包”的情况
-    private const int ProtectTicks = 60000;
+    /// <summary>原版 <see cref="JobGiver_UnloadYourInventory"/> 会在“旅途/穿梭机”后把背包里东西找地方放下；
+    /// 本 tick 内 <see cref="BlockUnloadYourInventoryJobPatch"/> 会拦截。60000≈1 游戏日，过期后仍会卸包，故加长。</summary>
+    internal const int ProtectTicks = 360000;
 
     public static void Apply(Harmony harmony)
     {
@@ -47,15 +48,12 @@ internal static class DisembarkMarkPatch
         if (thingToDrop is Pawn pawn)
         {
             DisembarkRecentTracker.Mark(pawn, ProtectTicks);
-            DisembarkBehaviorTracer.Register(pawn);
             CarriedCargoBinder.NotifyUnloadedPawn(pawn);
-            PersonalCargoBinder.NotifyUnloadedPawn(pawn);
             return;
         }
 
         // 如果绑定的“手持物”作为货物被卸下，记录下来等待对应 Pawn 出舱后归还
         CarriedCargoBinder.NotifyUnloadedThing(thingToDrop);
-        PersonalCargoBinder.NotifyUnloadedThing(thingToDrop);
     }
 }
 

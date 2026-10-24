@@ -36,11 +36,6 @@ internal static class KeepCarriedItemsWhenLoadingPatch
             return;
 
         var carried = pawn.carryTracker?.CarriedThing;
-        if (ShuttleNoAutoDisembarkMod.Settings.debugTraceDisembarkBehavior)
-        {
-            var tm = Find.TickManager;
-            Log.Message($"[ShuttleNoAutoDisembark][TRACE] loadlist pawn={pawn} id={pawn.thingIDNumber} tick={(tm == null ? -1 : tm.TicksGame)} carried={(carried == null ? "null" : carried.ToString())} job={(pawn.CurJobDef == null ? "null" : pawn.CurJobDef.defName)}");
-        }
         if (carried == null)
             return;
 

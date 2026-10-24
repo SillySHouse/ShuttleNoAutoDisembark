@@ -21,10 +21,13 @@ internal static class HarmonyBootstrap
         ApplySafe(harmony, ManualUnloadSpeedPatch.Apply);
         ApplySafe(harmony, DisembarkMarkPatch.Apply);
         ApplySafe(harmony, BlockUnloadYourInventoryJobPatch.Apply);
-        ApplySafe(harmony, DisembarkCarryDebugPatch.Apply);
+        ApplySafe(harmony, FirstUnloadableThingSkipBoundPatch.Apply);
         ApplySafe(harmony, KeepCarriedItemsWhenLoadingPatch.Apply);
-        ApplySafe(harmony, RecordPersonalOnLoadListPatch.Apply);
-        ApplySafe(harmony, RecordCarriedOnEnterTransporterPatch.Apply);
+        ApplySafe(harmony, FloatMenuManualPickupPatch.Apply);
+        ApplySafe(harmony, OrderedPickupMarkPatch.Apply);
+        ApplySafe(harmony, ManualPickupMarkPatch.Apply);
+        ApplySafe(harmony, InventoryManualPickupMarkPatch.Apply);
+        ApplySafe(harmony, PawnInnerContainerTryAddMarkPatch.Apply);
         ApplySafe(harmony, ArrivalPersonalCargoReattachPatch.Apply);
     }
 

@@ -6,11 +6,6 @@
   <ShuttleNoAutoDisembark.Setting.ShowUnloadAllPassengers>显示按钮：卸载所有乘客</ShuttleNoAutoDisembark.Setting.ShowUnloadAllPassengers>
   <ShuttleNoAutoDisembark.Setting.ShowUnloadAllCargo>显示按钮：卸载所有货物</ShuttleNoAutoDisembark.Setting.ShowUnloadAllCargo>
   <ShuttleNoAutoDisembark.Setting.KeepCarriedItemsOnDisembark>下机时保留小人手持物（不自动放下）</ShuttleNoAutoDisembark.Setting.KeepCarriedItemsOnDisembark>
-  <ShuttleNoAutoDisembark.Setting.DebugLandingInterceptLogs>调试：输出着陆卸货拦截日志</ShuttleNoAutoDisembark.Setting.DebugLandingInterceptLogs>
-  <ShuttleNoAutoDisembark.Setting.DebugTraceDisembarkBehavior>调试：追踪小人下机后的行为</ShuttleNoAutoDisembark.Setting.DebugTraceDisembarkBehavior>
-  <ShuttleNoAutoDisembark.Setting.DebugTraceTransporterTransfers>调试：追踪物品变成穿梭机货物的调用链</ShuttleNoAutoDisembark.Setting.DebugTraceTransporterTransfers>
-  <ShuttleNoAutoDisembark.Setting.DebugDisembarkCarryLogs>调试：输出下机/丢物相关日志</ShuttleNoAutoDisembark.Setting.DebugDisembarkCarryLogs>
-  <ShuttleNoAutoDisembark.Setting.DebugArrivalReattachPerf>调试：统计落地回挂耗时/数量</ShuttleNoAutoDisembark.Setting.DebugArrivalReattachPerf>
   <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Enable>开启自动卸载</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Enable>
   <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Disable>禁止自动卸载</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Disable>
   <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Desc>自动卸载乘客和货物。</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Desc>

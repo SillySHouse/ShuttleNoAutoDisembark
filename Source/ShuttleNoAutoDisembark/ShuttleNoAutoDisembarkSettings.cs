@@ -25,21 +25,6 @@ public sealed class ShuttleNoAutoDisembarkSettings : ModSettings
     /// <summary>小人从穿梭机卸载下船时是否保留其手持物（不把手持物当作货物卸下）。</summary>
     public bool keepCarriedItemsOnDisembark = true;
 
-    /// <summary>调试：输出下机/丢物拦截相关日志。</summary>
-    public bool debugDisembarkCarryLogs = false;
-
-    /// <summary>调试：输出着陆卸货拦截决策（限频）。</summary>
-    public bool debugLandingInterceptLogs = false;
-
-    /// <summary>调试：追踪小人下机后的行为（Job/手持物/位置变化）。</summary>
-    public bool debugTraceDisembarkBehavior = false;
-
-    /// <summary>调试：追踪“物品被加入穿梭机运输舱容器”的调用链（打印堆栈，限频）。</summary>
-    public bool debugTraceTransporterTransfers = false;
-
-    /// <summary>调试：统计一次落地回挂处理耗时与数量。</summary>
-    public bool debugArrivalReattachPerf = false;
-
     public override void ExposeData()
     {
         Scribe_Values.Look(ref enabled, "preventAutoDisembark", true);
@@ -48,11 +33,6 @@ public sealed class ShuttleNoAutoDisembarkSettings : ModSettings
         Scribe_Values.Look(ref showUnloadAllPassengers, "showUnloadAllPassengers", true);
         Scribe_Values.Look(ref showUnloadAllCargo, "showUnloadAllCargo", true);
         Scribe_Values.Look(ref keepCarriedItemsOnDisembark, "keepCarriedItemsOnDisembark", true);
-        Scribe_Values.Look(ref debugDisembarkCarryLogs, "debugDisembarkCarryLogs", false);
-        Scribe_Values.Look(ref debugLandingInterceptLogs, "debugLandingInterceptLogs", false);
-        Scribe_Values.Look(ref debugTraceDisembarkBehavior, "debugTraceDisembarkBehavior", false);
-        Scribe_Values.Look(ref debugTraceTransporterTransfers, "debugTraceTransporterTransfers", false);
-        Scribe_Values.Look(ref debugArrivalReattachPerf, "debugArrivalReattachPerf", false);
         base.ExposeData();
     }
 }
