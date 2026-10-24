@@ -143,6 +143,9 @@ internal static class ShuttleManualUnloadGizmoPatch
             ManualUnloadBypass.Register(
                 activeUnload,
                 mode == TransportShipDropMode.PawnsOnly ? ManualUnloadKind.Pawns : ManualUnloadKind.Items);
+
+            // TryStart 的时点还没有 Register，那里的立即排空会跳过本任务，所以这里补一次。
+            ManualUnloadSpeedPatch.DrainNow(activeUnload);
         }
         catch (Exception e)
         {

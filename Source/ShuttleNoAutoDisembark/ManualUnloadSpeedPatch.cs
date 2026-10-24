@@ -43,6 +43,50 @@ internal static class ManualUnloadSpeedPatch
         }
 
         harmony.Patch(tick, postfix: new HarmonyMethod(typeof(ManualUnloadSpeedPatch), nameof(TickInterval_Postfix)));
+
+        // 任务启动的当场就排空，不等下一次 TickInterval。
+        var tryStart = AccessTools.Method(typeof(ShipJob_Unload), nameof(ShipJob_Unload.TryStart));
+        if (tryStart != null)
+            harmony.Patch(tryStart, postfix: new HarmonyMethod(typeof(ManualUnloadSpeedPatch), nameof(TryStart_Postfix)));
+        else
+            Log.Warning("[ShuttleNoAutoDisembark] ShipJob_Unload.TryStart not found; immediate unload disabled.");
+    }
+
+    private static void TryStart_Postfix(ShipJob_Unload __instance, bool __result)
+    {
+        if (!__result || !ShouldBulkDrainThisUnloadJob(__instance))
+            return;
+
+        DrainNow(__instance);
+    }
+
+    /// <summary>
+    /// 立即把这个卸载任务排空，不等飞船下一次 tick。
+    /// 游戏暂停时 tick 不会来，没有这一步就得等玩家解除暂停才掉东西。
+    /// 飞船尚未 spawn（着陆过程中）时不动，交给原来的 TickInterval 路径处理。
+    /// </summary>
+    public static void DrainNow(ShipJob_Unload job)
+    {
+        if (job == null || DropMethod == null || ShouldEndGetter == null)
+            return;
+
+        var ship = TransportShipField?.GetValue(job) as TransportShip;
+        if (ship == null || ship.Disposed || !ship.ShipExistsAndIsSpawned)
+            return;
+
+        try
+        {
+            for (var i = 0; i < MaxExtraDropsPerTick; i++)
+            {
+                if ((bool)ShouldEndGetter.Invoke(job, null))
+                    break;
+                DropMethod.Invoke(job, null);
+            }
+        }
+        catch (Exception e)
+        {
+            Log.Warning($"[ShuttleNoAutoDisembark] Immediate unload failed: {e}");
+        }
     }
 
     private static void TickInterval_Postfix(ShipJob_Unload __instance)
