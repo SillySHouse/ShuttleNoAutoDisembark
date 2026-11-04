@@ -4,6 +4,8 @@
 
 适用 RimWorld **1.4 / 1.5 / 1.6**，依赖 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)（在 Harmony 之后加载）。
 
+**[在 Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3708816802)**
+
 ## 要解决的问题
 
 原版的着陆自动卸载在穿梭机一落地就触发，而且**只卸殖民者**——访客、囚犯和货物都还留在船上。
@@ -35,7 +37,7 @@
 
 ## 安装
 
-**Steam 创意工坊**：订阅后确认加载顺序在 Harmony **之后**。
+**[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3708816802)**：订阅后确认加载顺序在 Harmony **之后**。
 
 **手动**：把 `ShuttleNoAutoDisembark` 整个文件夹放进 RimWorld 的 `Mods/` 下，最终形如
 `...\RimWorld\Mods\ShuttleNoAutoDisembark\`。

@@ -5,6 +5,8 @@ You decide when they get off.
 
 RimWorld **1.4 / 1.5 / 1.6**. Requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077).
 
+**[Subscribe on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3708816802)**
+
 ## The problem
 
 Vanilla auto-unload fires the instant a shuttle touches down — and it only unloads **colonists**.
@@ -39,7 +41,8 @@ disables the mod without losing your other choices.
 
 ## Install
 
-**Steam Workshop:** subscribe, and make sure it loads *after* Harmony.
+**[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3708816802):** subscribe, and make
+sure it loads *after* Harmony.
 
 **Manual:** put the `ShuttleNoAutoDisembark` folder into `RimWorld/Mods/`, so you end up with
 `.../RimWorld/Mods/ShuttleNoAutoDisembark/`.
