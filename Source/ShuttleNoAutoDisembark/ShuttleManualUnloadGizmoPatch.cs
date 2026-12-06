@@ -117,18 +117,17 @@ internal static class ShuttleManualUnloadGizmoPatch
     }
 
     // 自制图标（Textures/ShuttleNoAutoDisembark/，由 tools/make_gizmo_icons.py 生成）。
-    private static readonly Dictionary<string, Texture2D> IconCache = new Dictionary<string, Texture2D>();
+    // 不自己缓存：切换语言时游戏会重载全部模组内容并销毁旧贴图，缓存里的旧引用会画成叉号。
+    // ContentFinder 本身就是字典查找，每次取都很便宜。
 
     /// <summary>须在主线程调用（ContentFinder）。贴图缺失时退回 <paramref name="fallback"/>。</summary>
     private static Texture2D Icon(string name, Texture2D fallback)
     {
-        if (!IconCache.TryGetValue(name, out var tex))
-        {
-            tex = ContentFinder<Texture2D>.Get("ShuttleNoAutoDisembark/" + name, false);
-            IconCache[name] = tex;
-        }
-
-        return tex ?? fallback;
+        var tex = ContentFinder<Texture2D>.Get("ShuttleNoAutoDisembark/" + name, false);
+        // 用 Unity 重载的 == 判空：已销毁的贴图也算 null（?? 运算符看不出来）
+        if (tex == null)
+            return fallback;
+        return tex;
     }
 
     /// <summary>
