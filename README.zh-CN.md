@@ -1,6 +1,6 @@
 # 给我呆在穿梭机里 / Just Stay in the Passenger Shuttle
 
-客运穿梭机降落后，小人不会自己下船。什么时候下船由你决定。
+提供对载客穿梭机卸载的精细控制。着陆后乘客与货物默认留在舱内；可按殖民地内、殖民地外分别设置是否自动卸货、自动卸人，并提供一键卸下全部乘客或全部货物的按钮。
 
 适用 RimWorld **1.6 / 1.7**，依赖 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)（在 Harmony 之后加载）。
 

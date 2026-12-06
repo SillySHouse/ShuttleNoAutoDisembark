@@ -20,7 +20,7 @@
     <li>Ludeon.RimWorld.Odyssey</li>
   </loadAfter>
   <description>
-着陆后小人不会自动离开载客穿梭机，需要手动卸载。依赖 Harmony，在 Harmony 之后加载。
+提供对载客穿梭机卸载的精细控制。着陆后乘客与货物默认留在舱内；可按殖民地内、殖民地外分别设置是否自动卸货、自动卸人，并提供一键卸下全部乘客或全部货物的按钮。依赖 Harmony，在 Harmony 之后加载。
 
 V1.2
 1. 支持 1.7。
@@ -38,9 +38,7 @@ V1.0
 2. 卸载所有乘客：只卸人
 3. 卸载所有货物：只卸货
 
-No Auto Disembark (Passenger Shuttles).
-
-After landing, colonists stay inside passenger shuttles until you unload them manually. Requires Harmony (load after it).
+Provides fine-grained control over passenger shuttle unloading. After landing, passengers and cargo stay aboard by default; automatic unloading of cargo and passengers can be enabled separately for your colony and for other maps, and buttons are provided to unload all passengers or all cargo. Requires Harmony (load after it).
 
 V1.2
 1. RimWorld 1.7 support.

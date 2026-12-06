@@ -1,7 +1,6 @@
 # Just Stay in the Passenger Shuttle
 
-Colonists stay inside a passenger shuttle after it lands, instead of piling out on their own.
-You decide when they get off.
+Provides fine-grained control over passenger shuttle unloading. After landing, passengers and cargo stay aboard by default; automatic unloading of cargo and passengers can be enabled separately for your colony and for other maps, and buttons are provided to unload all passengers or all cargo.
 
 RimWorld **1.6 / 1.7**. Requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077).
 
