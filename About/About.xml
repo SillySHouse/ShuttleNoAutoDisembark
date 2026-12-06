@@ -23,40 +23,40 @@
 着陆后小人不会自动离开载客穿梭机，需要手动卸载。依赖 Harmony，在 Harmony 之后加载。
 
 V1.2
-- 支持 1.7。
-- 自动卸载开关拆成「殖民地内自动卸载设置」「殖民地外自动卸载设置」两个按钮，点击展开「自动卸货」「自动卸人」两个开关按钮，再点收起。
-- 两项都开时货物和乘客一起卸下；开关改动从下一次着陆起生效，不会让已停着的穿梭机卸载。
-- Mod 设置里可单独隐藏每个按钮，也可直接修改这四个自动卸载开关。
+1. 支持 1.7。
+2. 自动卸载开关拆成「殖民地内自动卸载设置」「殖民地外自动卸载设置」两个按钮，点击展开「自动卸货」「自动卸人」两个开关按钮，再点收起。
+3. 两项都开时货物和乘客一起卸下；开关改动从下一次着陆起生效，不会让已停着的穿梭机卸载。
+4. Mod 设置里可单独隐藏每个按钮，也可直接修改这四个自动卸载开关。
 
 V1.1
 可选行为：
-- 下机时保留小人携带的物品：防止小人下机后自动把携带物品卸载。
+1. 下机时保留小人携带的物品：防止小人下机后自动把携带物品卸载。
 
 V1.0
 新增 3 个可选按钮（可在 Mod 设置中开关显示）：
-- 自动卸载开关：开启/关闭“着陆自动卸载所有乘客和货物”。原版自动卸货只会卸殖民者。
-- 卸载所有乘客：只卸人
-- 卸载所有货物：只卸货
+1. 自动卸载开关：开启/关闭“着陆自动卸载所有乘客和货物”。原版自动卸货只会卸殖民者。
+2. 卸载所有乘客：只卸人
+3. 卸载所有货物：只卸货
 
 No Auto Disembark (Passenger Shuttles).
 
 After landing, colonists stay inside passenger shuttles until you unload them manually. Requires Harmony (load after it).
 
 V1.2
-- RimWorld 1.7 support.
-- The auto unload toggle is split into two buttons, "Colony auto-unload settings" and "Away auto-unload settings"; clicking one expands two toggle buttons (auto unload cargo / passengers), clicking again collapses them.
-- With both toggles on, cargo and passengers are unloaded together. Toggle changes apply from the next landing and never unload a shuttle that is already parked.
-- Mod settings can hide each button individually and change the four auto unload toggles directly.
+1. RimWorld 1.7 support.
+2. The auto unload toggle is split into two buttons, "Colony auto-unload settings" and "Away auto-unload settings"; clicking one expands two toggle buttons (auto unload cargo / passengers), clicking again collapses them.
+3. With both toggles on, cargo and passengers are unloaded together. Toggle changes apply from the next landing and never unload a shuttle that is already parked.
+4. Mod settings can hide each button individually and change the four auto unload toggles directly.
 
 V1.1
 Optional behavior:
-- Keep carried items on disembark: prevent pawns from auto-dropping carried items right after disembarking.
+1. Keep carried items on disembark: prevent pawns from auto-dropping carried items right after disembarking.
 
 V1.0
 Adds 3 optional shuttle gizmo buttons (configurable in Mod Settings):
-- Auto unload toggle: enable/disable landing auto unload all colonists and cargo. Vanilla auto unload only drops colonists.
-- Unload all passengers: pawns only
-- Unload all cargo: cargo only
+1. Auto unload toggle: enable/disable landing auto unload all colonists and cargo. Vanilla auto unload only drops colonists.
+2. Unload all passengers: pawns only
+3. Unload all cargo: cargo only
 
 
   </description>
