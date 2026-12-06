@@ -2,13 +2,29 @@
 <LanguageData>
   <ShuttleNoAutoDisembark.ModName>给我呆在穿梭机里 (Passenger Shuttle)</ShuttleNoAutoDisembark.ModName>
   <ShuttleNoAutoDisembark.Setting.Enabled>启用着陆卸货控制（关闭则与原版一致）</ShuttleNoAutoDisembark.Setting.Enabled>
-  <ShuttleNoAutoDisembark.Setting.ShowAutoUnloadToggle>显示按钮：开启/关闭自动卸载</ShuttleNoAutoDisembark.Setting.ShowAutoUnloadToggle>
+  <ShuttleNoAutoDisembark.Setting.Section.Buttons>穿梭机上显示的按钮</ShuttleNoAutoDisembark.Setting.Section.Buttons>
+  <ShuttleNoAutoDisembark.Setting.ShowAutoUnloadHome>显示按钮：殖民地内自动卸载设置</ShuttleNoAutoDisembark.Setting.ShowAutoUnloadHome>
+  <ShuttleNoAutoDisembark.Setting.ShowAutoUnloadAway>显示按钮：殖民地外自动卸载设置</ShuttleNoAutoDisembark.Setting.ShowAutoUnloadAway>
+  <ShuttleNoAutoDisembark.Setting.Section.AutoUnload>着陆自动卸载（与按钮里的开关是同一份设置）</ShuttleNoAutoDisembark.Setting.Section.AutoUnload>
+  <ShuttleNoAutoDisembark.Setting.AutoUnloadCargoHome>殖民地内：自动卸货</ShuttleNoAutoDisembark.Setting.AutoUnloadCargoHome>
+  <ShuttleNoAutoDisembark.Setting.AutoUnloadPawnsHome>殖民地内：自动卸人</ShuttleNoAutoDisembark.Setting.AutoUnloadPawnsHome>
+  <ShuttleNoAutoDisembark.Setting.AutoUnloadCargoAway>殖民地外：自动卸货</ShuttleNoAutoDisembark.Setting.AutoUnloadCargoAway>
+  <ShuttleNoAutoDisembark.Setting.AutoUnloadPawnsAway>殖民地外：自动卸人</ShuttleNoAutoDisembark.Setting.AutoUnloadPawnsAway>
   <ShuttleNoAutoDisembark.Setting.ShowUnloadAllPassengers>显示按钮：卸载所有乘客</ShuttleNoAutoDisembark.Setting.ShowUnloadAllPassengers>
   <ShuttleNoAutoDisembark.Setting.ShowUnloadAllCargo>显示按钮：卸载所有货物</ShuttleNoAutoDisembark.Setting.ShowUnloadAllCargo>
   <ShuttleNoAutoDisembark.Setting.KeepCarriedItemsOnDisembark>下机时保留小人手持物（不自动放下）</ShuttleNoAutoDisembark.Setting.KeepCarriedItemsOnDisembark>
-  <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Enable>开启自动卸载</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Enable>
-  <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Disable>禁止自动卸载</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Disable>
-  <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Desc>自动卸载乘客和货物。</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Desc>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadHome>殖民地内自动卸载设置</ShuttleNoAutoDisembark.Gizmo.AutoUnloadHome>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadHome.Desc>设置穿梭机在殖民地（家园地图）着陆时是否自动卸货、自动卸人。两项都开时货物和乘客一起卸下。改动从下一次着陆起生效。点击展开／收起开关。</ShuttleNoAutoDisembark.Gizmo.AutoUnloadHome.Desc>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadAway>殖民地外自动卸载设置</ShuttleNoAutoDisembark.Gizmo.AutoUnloadAway>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadAway.Desc>设置穿梭机在殖民地以外的地图着陆时是否自动卸货、自动卸人。两项都开时货物和乘客一起卸下。改动从下一次着陆起生效。点击展开／收起开关。</ShuttleNoAutoDisembark.Gizmo.AutoUnloadAway.Desc>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadCargo>自动卸货：{0}</ShuttleNoAutoDisembark.Gizmo.AutoUnloadCargo>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadPawns>自动卸人：{0}</ShuttleNoAutoDisembark.Gizmo.AutoUnloadPawns>
+  <ShuttleNoAutoDisembark.Gizmo.Scope.Away>在殖民地外</ShuttleNoAutoDisembark.Gizmo.Scope.Away>
+  <ShuttleNoAutoDisembark.Gizmo.Scope.Home>在殖民地内</ShuttleNoAutoDisembark.Gizmo.Scope.Home>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadPawns.Desc>{0}着陆时是否自动卸下乘客。点击切换。</ShuttleNoAutoDisembark.Gizmo.AutoUnloadPawns.Desc>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadCargo.Desc>{0}着陆时是否自动卸下货物。点击切换。</ShuttleNoAutoDisembark.Gizmo.AutoUnloadCargo.Desc>
+  <ShuttleNoAutoDisembark.Gizmo.On>开</ShuttleNoAutoDisembark.Gizmo.On>
+  <ShuttleNoAutoDisembark.Gizmo.Off>关</ShuttleNoAutoDisembark.Gizmo.Off>
   <ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers>卸载所有乘客</ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers>
   <ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers.Desc>只卸载乘客（人物）。</ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers.Desc>
   <ShuttleNoAutoDisembark.Gizmo.UnloadAllCargo>卸载所有货物</ShuttleNoAutoDisembark.Gizmo.UnloadAllCargo>

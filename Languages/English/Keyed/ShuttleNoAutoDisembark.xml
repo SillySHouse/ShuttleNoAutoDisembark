@@ -2,13 +2,29 @@
 <LanguageData>
   <ShuttleNoAutoDisembark.ModName>Just Stay in the Passenger Shuttle</ShuttleNoAutoDisembark.ModName>
   <ShuttleNoAutoDisembark.Setting.Enabled>Enable landing unload control (off = vanilla)</ShuttleNoAutoDisembark.Setting.Enabled>
-  <ShuttleNoAutoDisembark.Setting.ShowAutoUnloadToggle>Show button: auto unload toggle</ShuttleNoAutoDisembark.Setting.ShowAutoUnloadToggle>
+  <ShuttleNoAutoDisembark.Setting.Section.Buttons>Shuttle buttons</ShuttleNoAutoDisembark.Setting.Section.Buttons>
+  <ShuttleNoAutoDisembark.Setting.ShowAutoUnloadHome>Show button: colony auto-unload settings</ShuttleNoAutoDisembark.Setting.ShowAutoUnloadHome>
+  <ShuttleNoAutoDisembark.Setting.ShowAutoUnloadAway>Show button: away auto-unload settings</ShuttleNoAutoDisembark.Setting.ShowAutoUnloadAway>
+  <ShuttleNoAutoDisembark.Setting.Section.AutoUnload>Auto unload on landing (same settings as the buttons)</ShuttleNoAutoDisembark.Setting.Section.AutoUnload>
+  <ShuttleNoAutoDisembark.Setting.AutoUnloadCargoHome>In colony: auto unload cargo</ShuttleNoAutoDisembark.Setting.AutoUnloadCargoHome>
+  <ShuttleNoAutoDisembark.Setting.AutoUnloadPawnsHome>In colony: auto unload passengers</ShuttleNoAutoDisembark.Setting.AutoUnloadPawnsHome>
+  <ShuttleNoAutoDisembark.Setting.AutoUnloadCargoAway>Away: auto unload cargo</ShuttleNoAutoDisembark.Setting.AutoUnloadCargoAway>
+  <ShuttleNoAutoDisembark.Setting.AutoUnloadPawnsAway>Away: auto unload passengers</ShuttleNoAutoDisembark.Setting.AutoUnloadPawnsAway>
   <ShuttleNoAutoDisembark.Setting.ShowUnloadAllPassengers>Show button: unload all passengers</ShuttleNoAutoDisembark.Setting.ShowUnloadAllPassengers>
   <ShuttleNoAutoDisembark.Setting.ShowUnloadAllCargo>Show button: unload all cargo</ShuttleNoAutoDisembark.Setting.ShowUnloadAllCargo>
   <ShuttleNoAutoDisembark.Setting.KeepCarriedItemsOnDisembark>Keep carried items when pawns disembark (do not auto-drop)</ShuttleNoAutoDisembark.Setting.KeepCarriedItemsOnDisembark>
-  <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Enable>Enable auto unload</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Enable>
-  <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Disable>Disable auto unload</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Disable>
-  <ShuttleNoAutoDisembark.Gizmo.AutoUnload.Desc>Auto unload passengers and cargo.</ShuttleNoAutoDisembark.Gizmo.AutoUnload.Desc>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadHome>Colony auto-unload settings</ShuttleNoAutoDisembark.Gizmo.AutoUnloadHome>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadHome.Desc>Whether the shuttle automatically unloads cargo and passengers when landing on a colony (home) map. With both on, cargo and passengers are unloaded together. Changes apply from the next landing. Click to show / hide the toggles.</ShuttleNoAutoDisembark.Gizmo.AutoUnloadHome.Desc>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadAway>Away auto-unload settings</ShuttleNoAutoDisembark.Gizmo.AutoUnloadAway>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadAway.Desc>Whether the shuttle automatically unloads cargo and passengers when landing on any non-colony map. With both on, cargo and passengers are unloaded together. Changes apply from the next landing. Click to show / hide the toggles.</ShuttleNoAutoDisembark.Gizmo.AutoUnloadAway.Desc>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadCargo>Auto unload cargo: {0}</ShuttleNoAutoDisembark.Gizmo.AutoUnloadCargo>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadPawns>Auto unload passengers: {0}</ShuttleNoAutoDisembark.Gizmo.AutoUnloadPawns>
+  <ShuttleNoAutoDisembark.Gizmo.Scope.Away>away from the colony</ShuttleNoAutoDisembark.Gizmo.Scope.Away>
+  <ShuttleNoAutoDisembark.Gizmo.Scope.Home>in the colony</ShuttleNoAutoDisembark.Gizmo.Scope.Home>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadPawns.Desc>Whether to automatically unload passengers when landing {0}. Click to toggle.</ShuttleNoAutoDisembark.Gizmo.AutoUnloadPawns.Desc>
+  <ShuttleNoAutoDisembark.Gizmo.AutoUnloadCargo.Desc>Whether to automatically unload cargo when landing {0}. Click to toggle.</ShuttleNoAutoDisembark.Gizmo.AutoUnloadCargo.Desc>
+  <ShuttleNoAutoDisembark.Gizmo.On>ON</ShuttleNoAutoDisembark.Gizmo.On>
+  <ShuttleNoAutoDisembark.Gizmo.Off>OFF</ShuttleNoAutoDisembark.Gizmo.Off>
   <ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers>Unload all passengers</ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers>
   <ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers.Desc>Pawns only.</ShuttleNoAutoDisembark.Gizmo.UnloadAllPassengers.Desc>
   <ShuttleNoAutoDisembark.Gizmo.UnloadAllCargo>Unload all cargo</ShuttleNoAutoDisembark.Gizmo.UnloadAllCargo>

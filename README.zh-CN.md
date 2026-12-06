@@ -2,7 +2,7 @@
 
 客运穿梭机降落后，小人不会自己下船。什么时候下船由你决定。
 
-适用 RimWorld **1.4 / 1.5 / 1.6**，依赖 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)（在 Harmony 之后加载）。
+适用 RimWorld **1.6 / 1.7**，依赖 [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077)（在 Harmony 之后加载）。
 
 **[在 Steam 创意工坊订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3708816802)**
 
@@ -23,7 +23,7 @@
 
 | 按钮 | 作用 |
 |---|---|
-| **自动卸载开关** | 开启／关闭着陆自动卸载（Install 图标，右上角打勾＝开启，打叉＝关闭）。与原版不同，开启时会卸**全部**乘客和货物，不只是殖民者。 |
+| **殖民地内／外自动卸载设置** | 两个按钮：一个管在殖民地（家园地图）着陆，一个管在其它地图着陆。点击展开「自动卸货」「自动卸人」两个开关按钮，再点收起；这四个开关在 Mod 设置里也能直接改。着陆后自动执行对应的手动卸载：只卸货、只卸人，或两项都开时卸**全部**（货物和乘客一起卸下；原版只卸殖民者）。改动从下一次着陆起生效。 |
 | **卸载所有乘客** | 只卸人，货物留在船上。 |
 | **卸载所有货物** | 只卸货，人留在船上。 |
 
@@ -61,14 +61,12 @@
 
 ## 从源码编译
 
-用 Visual Studio 打开 `Source/ShuttleNoAutoDisembark/ShuttleNoAutoDisembark.csproj`，
-从 RimWorld 安装目录的 `RimWorldWin64_Data/Managed/` 添加引用：
+游戏引用来自 NuGet 包 `Krafs.Rimworld.Ref` 1.6（`NuGet.config` 指向 nuget.org，编译时自动还原），
+Harmony 用 `Source/ShuttleNoAutoDisembark/Libs/0Harmony.dll`，不需要本机装游戏。
+故意按 1.6 接口编译：这样的 DLL 在 1.6 上原生运行，在 1.7 上经兼容层运行。
 
 ```
-Assembly-CSharp.dll
-0Harmony.dll
-UnityEngine.dll
-UnityEngine.CoreModule.dll
+dotnet build Source/ShuttleNoAutoDisembark/ShuttleNoAutoDisembark.csproj -c Release
 ```
 
 生成结果输出到 `Assemblies/ShuttleNoAutoDisembark.dll`。

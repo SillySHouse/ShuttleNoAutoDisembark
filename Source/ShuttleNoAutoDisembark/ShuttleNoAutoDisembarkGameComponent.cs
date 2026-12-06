@@ -21,6 +21,7 @@ internal sealed class ShuttleNoAutoDisembarkGameComponent : GameComponent
         ManualPickupNextCarryTracker.ClearAll();
         OrderedPickupTracker.ClearAll();
         PassengerShuttleUnloadPatch.ClearAll();
+        ManualUnloadSpeedPatch.ClearAll();
     }
 
     public override void GameComponentTick()

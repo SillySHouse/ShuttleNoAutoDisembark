@@ -76,21 +76,28 @@ internal static class PassengerShuttleUnloadPatch
     }
 
     // 参数名须与原版 GetDropPriority(Thing t) 一致，否则 Harmony 无法绑定。
+    //
+    // 原版 Drop() 每次只卸优先级最高、且大于 0 的一件（小人 1、动物 0.5、物品 0.25），没有大于 0 的就结束任务；
+    // 卸载过程中不会改 dropMode。所以：
+    //   只卸货：小人压成负数，永远轮不到。
+    //   先货后人：小人压到物品之下但仍大于 0，物品卸完后接着卸小人。
     private static void GetDropPriority_Postfix(ShipJob_Unload __instance, Thing t, ref float __result)
     {
-        if (__instance == null || t == null || !ManualUnloadBypass.IsManualItemsOnly(__instance))
+        if (__instance == null || t is not Pawn || __result <= 0f)
             return;
 
-        if (t is not Pawn)
-            return;
-
-        if (UnloadDropModeField?.GetValue(__instance) is not TransportShipDropMode.NonRequired)
-            return;
-
-        __result = -1e9f;
+        switch (ManualUnloadBypass.KindOf(__instance))
+        {
+            case ManualUnloadKind.Items:
+                __result = -1e9f;
+                break;
+            case ManualUnloadKind.ItemsThenPawns:
+                __result *= 0.1f; // 小人 0.1、动物 0.05，都低于物品的 0.25
+                break;
+        }
     }
 
-    private static bool ShouldDelayAutoUnload(int shipThingId)
+    internal static bool ShouldDelayAutoUnload(int shipThingId)
     {
         var tm = Find.TickManager;
         if (tm == null)
@@ -114,7 +121,7 @@ internal static class PassengerShuttleUnloadPatch
         if (__instance == null)
             return true;
 
-        // 手动「只卸货」：原版 NonRequired 阶段结束后会把 dropMode 改为 PawnsOnly/All 继续卸人，这里直接结束任务。
+        // 手动「只卸货」：只剩小人时直接结束任务（小人的优先级已被压成负数，这里是双保险）。
         if (ManualUnloadBypass.IsManualItemsOnly(__instance) && UnloadDropModeField != null)
         {
             var itemDropMode = UnloadDropModeField.GetValue(__instance);
@@ -180,11 +187,8 @@ internal static class PassengerShuttleUnloadPatch
         if (!shouldBlock)
             return true;
 
-        // interceptLandingUnload=false：自动卸载允许，但要求落地后延迟再触发 Drop
-        if (!ShuttleNoAutoDisembarkMod.Settings.interceptLandingUnload)
-            return !ShouldDelayAutoUnload(shipThing.thingIDNumber);
-
-        // interceptLandingUnload=true：自动卸载关闭，继续沿用原逻辑直接拦截
+        // 原版着陆卸载一律拦截。开了自动卸货／卸人时，
+        // 由 ManualUnloadSpeedPatch 在延迟结束后把它换成对应的手动卸载任务（全开时先卸货再卸人）。
         return false;
     }
 
@@ -198,15 +202,15 @@ internal static class PassengerShuttleUnloadPatch
         if (!ShuttleNoAutoDisembarkMod.Settings.enabled)
             return;
 
-        // 自动卸载关闭（interceptLandingUnload=true）：不延迟
-        if (ShuttleNoAutoDisembarkMod.Settings.interceptLandingUnload)
-            return;
-
         if (ManualUnloadBypass.IsManualJob(__instance))
             return;
 
         var transportShip = ShipJobTransportShipField?.GetValue(__instance) as TransportShip;
         if (transportShip == null)
+            return;
+
+        // 当前地图人和货都不自动卸：不延迟
+        if (!LandingUnloadPolicy.AllowsAny(transportShip))
             return;
 
         var shipThing = transportShip.shipThing;

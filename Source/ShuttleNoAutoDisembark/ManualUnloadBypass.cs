@@ -5,8 +5,14 @@ namespace ShuttleNoAutoDisembark;
 
 internal enum ManualUnloadKind
 {
+    /// <summary>只卸人。</summary>
     Pawns,
-    Items
+
+    /// <summary>只卸货：只剩小人时结束任务。</summary>
+    Items,
+
+    /// <summary>先卸完货再卸人：小人优先级压到物品之下，物品卸完后同一个任务接着卸小人。</summary>
+    ItemsThenPawns
 }
 
 /// <summary>
@@ -29,6 +35,10 @@ internal static class ManualUnloadBypass
 
     public static bool IsManualItemsOnly(ShipJob_Unload job) =>
         job != null && Kind.TryGetValue(job, out var k) && k == ManualUnloadKind.Items;
+
+    /// <summary>手动卸载任务的种类；不是手动任务时为 null。</summary>
+    public static ManualUnloadKind? KindOf(ShipJob_Unload job) =>
+        job != null && Kind.TryGetValue(job, out var k) ? k : null;
 
     public static void Clear(ShipJob_Unload job)
     {

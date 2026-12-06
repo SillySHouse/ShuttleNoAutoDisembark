@@ -17,36 +17,22 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <!-- Cursor/VSCode 下也能直接编译：未设置环境变量时使用你的 Steam 安装路径 -->
-    <RIMWORLD_DIR Condition="'$(RIMWORLD_DIR)'==''">F:\SteamLibrary\steamapps\common\RimWorld</RIMWORLD_DIR>
-  </PropertyGroup>
-
-  <PropertyGroup>
     <!-- 本地 Harmony（从你已安装的 Mod 拷贝进来） -->
     <HARMONY_DLL>$(MSBuildProjectDirectory)\Libs\0Harmony.dll</HARMONY_DLL>
   </PropertyGroup>
 
-  <!--
-    说明：
-    - 这里不直接写死 RimWorld 安装路径（每个人不一样）。
-    - 你需要在 VS 里手动添加引用：Assembly-CSharp.dll、UnityEngine.dll、UnityEngine.CoreModule.dll、0Harmony.dll、Verse.dll（以及 RimWorldWin64_Data/Managed 下的相关 DLL）。
-    - 或者把下面这些 <Reference> 的 HintPath 改成你本机的路径。
-  -->
+  <ItemGroup>
+    <!--
+      RimWorld 1.7 换成了 .NET 10 新引擎，老模组靠兼容层运行。
+      针对 1.6 接口编译的 DLL 在 1.6 原生可用、在 1.7 经兼容层可用，所以固定用 1.6 参照包，
+      不再引用本机游戏目录（1.7 已没有 RimWorldWin64_Data\Managed）。
+    -->
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.*" ExcludeAssets="runtime" />
+  </ItemGroup>
+
   <ItemGroup>
     <Reference Include="0Harmony">
       <HintPath>$(HARMONY_DLL)</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>$(RIMWORLD_DIR)\RimWorldWin64_Data\Managed\Assembly-CSharp.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine">
-      <HintPath>$(RIMWORLD_DIR)\RimWorldWin64_Data\Managed\UnityEngine.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(RIMWORLD_DIR)\RimWorldWin64_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>

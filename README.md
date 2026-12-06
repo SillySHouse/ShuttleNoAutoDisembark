@@ -3,7 +3,7 @@
 Colonists stay inside a passenger shuttle after it lands, instead of piling out on their own.
 You decide when they get off.
 
-RimWorld **1.4 / 1.5 / 1.6**. Requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077).
+RimWorld **1.6 / 1.7**. Requires [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077).
 
 **[Subscribe on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3708816802)**
 
@@ -25,7 +25,7 @@ Each can be shown or hidden in the mod settings:
 
 | Button | What it does |
 |---|---|
-| **Auto-unload toggle** | Turn landing auto-unload on/off. Unlike vanilla, when on it unloads *everything*, not just colonists. |
+| **Colony / away auto-unload settings** | Two buttons: one for landings on your colony (home) map, one for everywhere else. Clicking one expands two toggle buttons — auto unload cargo, auto unload passengers (click again to collapse); the same four toggles are also in Mod Settings. After landing it runs the matching manual unload: cargo only, passengers only, or with both on *everything* (cargo and passengers together; vanilla only unloads colonists). Changes apply from the next landing. |
 | **Unload all passengers** | Pawns only — cargo stays aboard. |
 | **Unload all cargo** | Cargo only — pawns stay aboard. |
 
@@ -64,14 +64,13 @@ If you see either line, open an issue with your RimWorld version and the log.
 
 ## Building from source
 
-Open `Source/ShuttleNoAutoDisembark/ShuttleNoAutoDisembark.csproj` and add references from
-`RimWorldWin64_Data/Managed/`:
+Game references come from the `Krafs.Rimworld.Ref` 1.6 NuGet package (restored from nuget.org via
+`NuGet.config`); Harmony comes from `Source/ShuttleNoAutoDisembark/Libs/0Harmony.dll`. No local game
+install is needed. Building against the 1.6 API on purpose: that DLL runs natively on 1.6 and through
+1.7's compatibility layer.
 
 ```
-Assembly-CSharp.dll
-0Harmony.dll
-UnityEngine.dll
-UnityEngine.CoreModule.dll
+dotnet build Source/ShuttleNoAutoDisembark/ShuttleNoAutoDisembark.csproj -c Release
 ```
 
 Output lands in `Assemblies/ShuttleNoAutoDisembark.dll`.

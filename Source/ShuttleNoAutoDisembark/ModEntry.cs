@@ -36,10 +36,15 @@ public sealed class ShuttleNoAutoDisembarkMod : Mod
             return;
         }
 
-        listing.Gap(8f);
+        // 穿梭机上显示哪些按钮
+        listing.GapLine();
+        listing.Label("ShuttleNoAutoDisembark.Setting.Section.Buttons".Translate());
         listing.CheckboxLabeled(
-            "ShuttleNoAutoDisembark.Setting.ShowAutoUnloadToggle".Translate(),
-            ref Settings.showAutoUnloadToggle);
+            "ShuttleNoAutoDisembark.Setting.ShowAutoUnloadHome".Translate(),
+            ref Settings.showAutoUnloadHome);
+        listing.CheckboxLabeled(
+            "ShuttleNoAutoDisembark.Setting.ShowAutoUnloadAway".Translate(),
+            ref Settings.showAutoUnloadAway);
         listing.CheckboxLabeled(
             "ShuttleNoAutoDisembark.Setting.ShowUnloadAllPassengers".Translate(),
             ref Settings.showUnloadAllPassengers);
@@ -47,6 +52,23 @@ public sealed class ShuttleNoAutoDisembarkMod : Mod
             "ShuttleNoAutoDisembark.Setting.ShowUnloadAllCargo".Translate(),
             ref Settings.showUnloadAllCargo);
 
+        // 着陆自动卸载：与「殖民地内／外自动卸载」按钮里的开关是同一份设置
+        listing.GapLine();
+        listing.Label("ShuttleNoAutoDisembark.Setting.Section.AutoUnload".Translate());
+        listing.CheckboxLabeled(
+            "ShuttleNoAutoDisembark.Setting.AutoUnloadCargoHome".Translate(),
+            ref Settings.autoUnloadCargoHome);
+        listing.CheckboxLabeled(
+            "ShuttleNoAutoDisembark.Setting.AutoUnloadPawnsHome".Translate(),
+            ref Settings.autoUnloadPawnsHome);
+        listing.CheckboxLabeled(
+            "ShuttleNoAutoDisembark.Setting.AutoUnloadCargoAway".Translate(),
+            ref Settings.autoUnloadCargoAway);
+        listing.CheckboxLabeled(
+            "ShuttleNoAutoDisembark.Setting.AutoUnloadPawnsAway".Translate(),
+            ref Settings.autoUnloadPawnsAway);
+
+        listing.GapLine();
         listing.CheckboxLabeled(
             "ShuttleNoAutoDisembark.Setting.KeepCarriedItemsOnDisembark".Translate(),
             ref Settings.keepCarriedItemsOnDisembark);
